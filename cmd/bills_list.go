@@ -1,10 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
-	"fmt"
-	"os"
-
 	"github.com/spf13/cobra"
 )
 
@@ -18,7 +14,7 @@ var listCmd = &cobra.Command{
 			return err
 		}
 
-		return json.NewEncoder(os.Stdout).Encode(bills)
+		return formatOutput(bills)
 	},
 }
 

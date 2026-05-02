@@ -1,9 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
-	"os"
-
 	"freeagent-cli/pkg/api"
 
 	"github.com/spf13/cobra"
@@ -33,7 +30,7 @@ var billsAttachCmd = &cobra.Command{
 			return err
 		}
 
-		return json.NewEncoder(os.Stdout).Encode(updatedBill)
+		return formatOutput(updatedBill)
 	},
 }
 

@@ -5,6 +5,7 @@ Copyright © 2026 NAME HERE <EMAIL ADDRESS>
 package cmd
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -18,6 +19,7 @@ import (
 var (
 	accessToken string
 	apiClient   *api.Client
+	humanOutput bool
 )
 
 // rootCmd represents the base command when called without any subcommands
@@ -38,6 +40,15 @@ Focuses on bank transaction explanations, bills, and attachments.`,
 	},
 }
 
+func formatOutput(v interface{}) error {
+	var encoder *json.Encoder
+	encoder = json.NewEncoder(os.Stdout)
+	if humanOutput {
+		encoder.SetIndent("", "  ")
+	}
+	return encoder.Encode(v)
+}
+
 func Execute() {
 	err := rootCmd.Execute()
 	if err != nil {
@@ -47,6 +58,7 @@ func Execute() {
 
 func init() {
 	rootCmd.PersistentFlags().StringVar(&accessToken, "token", "", "FreeAgent Access Token")
+	rootCmd.PersistentFlags().BoolVar(&humanOutput, "human", false, "Output human-readable format")
 }
 
 
