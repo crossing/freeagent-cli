@@ -1,0 +1,57 @@
+package cmd
+
+import (
+	"encoding/json"
+	"os"
+
+	"freeagent-cli/pkg/api"
+
+	"github.com/spf13/cobra"
+)
+
+var (
+	expTransaction string
+	expBankAccount string
+	expDatedOn     string
+	expGrossValue  string
+	expCategory    string
+	expDescription string
+)
+
+// explanationsCreateCmd represents the create command
+var explanationsCreateCmd = &cobra.Command{
+	Use:   "create",
+	Short: "Create a bank transaction explanation",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		explanation := api.BankTransactionExplanation{
+			BankTransaction: expTransaction,
+			BankAccount:     expBankAccount,
+			DatedOn:         expDatedOn,
+			GrossValue:      expGrossValue,
+			Category:        expCategory,
+			Description:     expDescription,
+		}
+
+		newExplanation, err := apiClient.CreateBankTransactionExplanation(explanation)
+		if err != nil {
+			return err
+		}
+
+		return json.NewEncoder(os.Stdout).Encode(newExplanation)
+	},
+}
+
+func init() {
+	explanationsCmd.AddCommand(explanationsCreateCmd)
+
+	explanationsCreateCmd.Flags().StringVar(&expTransaction, "transaction", "", "Bank transaction URI")
+	explanationsCreateCmd.Flags().StringVar(&expBankAccount, "bank-account", "", "Bank account URI")
+	explanationsCreateCmd.Flags().StringVar(&expDatedOn, "date", "", "Explanation date (YYYY-MM-DD)")
+	explanationsCreateCmd.Flags().StringVar(&expGrossValue, "value", "", "Gross value")
+	explanationsCreateCmd.Flags().StringVar(&expCategory, "category", "", "Category URI")
+	explanationsCreateCmd.Flags().StringVar(&expDescription, "description", "", "Description")
+
+	_ = explanationsCreateCmd.MarkFlagRequired("date")
+	_ = explanationsCreateCmd.MarkFlagRequired("value")
+	_ = explanationsCreateCmd.MarkFlagRequired("category")
+}
