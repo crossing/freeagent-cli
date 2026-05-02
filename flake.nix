@@ -16,7 +16,7 @@
           pname = "freeagent-cli";
           version = "0.1.0";
           src = ./.;
-          vendorHash = null; # Will update after go mod vendor or tidy
+          vendorHash = "sha256-7K17JaXFsjf163g5PXCb5ng2gYdotnZ2IDKk8KFjNj0=";
           subPackages = [ "." ];
         };
 
