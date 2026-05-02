@@ -1,0 +1,48 @@
+package cmd
+
+import (
+	"encoding/json"
+	"os"
+
+	"freeagent-cli/pkg/api"
+
+	"github.com/spf13/cobra"
+)
+
+var (
+	billURL  string
+	billFile string
+)
+
+// billsAttachCmd represents the attach command
+var billsAttachCmd = &cobra.Command{
+	Use:   "attach",
+	Short: "Attach a file to a bill",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		attachment, err := api.CreateAttachmentFromFile(billFile)
+		if err != nil {
+			return err
+		}
+
+		bill := api.Bill{
+			Attachment: attachment,
+		}
+
+		updatedBill, err := apiClient.UpdateBill(billURL, bill)
+		if err != nil {
+			return err
+		}
+
+		return json.NewEncoder(os.Stdout).Encode(updatedBill)
+	},
+}
+
+func init() {
+	billsCmd.AddCommand(billsAttachCmd)
+
+	billsAttachCmd.Flags().StringVar(&billURL, "url", "", "Bill URI")
+	billsAttachCmd.Flags().StringVar(&billFile, "file", "", "Path to the file to attach")
+
+	_ = billsAttachCmd.MarkFlagRequired("url")
+	_ = billsAttachCmd.MarkFlagRequired("file")
+}

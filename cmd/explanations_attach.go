@@ -1,0 +1,48 @@
+package cmd
+
+import (
+	"encoding/json"
+	"os"
+
+	"freeagent-cli/pkg/api"
+
+	"github.com/spf13/cobra"
+)
+
+var (
+	expURL  string
+	expFile string
+)
+
+// explanationsAttachCmd represents the attach command
+var explanationsAttachCmd = &cobra.Command{
+	Use:   "attach",
+	Short: "Attach a file to an explanation",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		attachment, err := api.CreateAttachmentFromFile(expFile)
+		if err != nil {
+			return err
+		}
+
+		explanation := api.BankTransactionExplanation{
+			Attachment: attachment,
+		}
+
+		updatedExp, err := apiClient.UpdateBankTransactionExplanation(expURL, explanation)
+		if err != nil {
+			return err
+		}
+
+		return json.NewEncoder(os.Stdout).Encode(updatedExp)
+	},
+}
+
+func init() {
+	explanationsCmd.AddCommand(explanationsAttachCmd)
+
+	explanationsAttachCmd.Flags().StringVar(&expURL, "url", "", "Explanation URI")
+	explanationsAttachCmd.Flags().StringVar(&expFile, "file", "", "Path to the file to attach")
+
+	_ = explanationsAttachCmd.MarkFlagRequired("url")
+	_ = explanationsAttachCmd.MarkFlagRequired("file")
+}
