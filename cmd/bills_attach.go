@@ -15,6 +15,7 @@ var (
 var billsAttachCmd = &cobra.Command{
 	Use:   "attach",
 	Short: "Attach a file to a bill",
+	Long:  "Attach a local file (receipt or invoice) to an existing bill in FreeAgent.",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		attachment, err := api.CreateAttachmentFromFile(billFile)
 		if err != nil {

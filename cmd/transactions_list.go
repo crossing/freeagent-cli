@@ -10,6 +10,7 @@ var bankAccount string
 var transactionsListCmd = &cobra.Command{
 	Use:   "list",
 	Short: "List bank transactions",
+	Long:  "List bank transactions for a specific bank account. Useful for finding transactions that need explanations.",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		transactions, err := apiClient.ListBankTransactions(bankAccount)
 		if err != nil {

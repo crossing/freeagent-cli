@@ -15,6 +15,7 @@ var (
 var explanationsAttachCmd = &cobra.Command{
 	Use:   "attach",
 	Short: "Attach a file to an explanation",
+	Long:  "Attach a local file (receipt or invoice) to an existing bank transaction explanation.",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		attachment, err := api.CreateAttachmentFromFile(expFile)
 		if err != nil {

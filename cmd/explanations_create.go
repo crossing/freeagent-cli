@@ -19,6 +19,7 @@ var (
 var explanationsCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create a bank transaction explanation",
+	Long:  "Explain a bank transaction by assigning it to a category and providing details.",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		explanation := api.BankTransactionExplanation{
 			BankTransaction: expTransaction,

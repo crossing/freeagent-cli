@@ -20,6 +20,7 @@ var (
 var createCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create a new bill",
+	Long:  "Create a new bill in FreeAgent with the specified contact, reference, dates, and items.",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		bill := api.Bill{
 			Contact:   contact,
